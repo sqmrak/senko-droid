@@ -97,7 +97,7 @@ public final class ServerListActivity extends BaseActivity implements ImportFlow
         search.setHintTextColor(Theme.color(Theme.INK_MUTED));
         search.setTextSize(15);
         search.setPadding(Ui.dp(14), 0, Ui.dp(14), 0);
-        Ui.background(search, Ui.plate(10, Theme.color(Theme.WELL)));
+        Ui.background(search, Ui.plate(Theme.current().flags.contains("holo") ? Theme.current().radius : 20, Theme.color(Theme.WELL)));
         search.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -970,8 +970,9 @@ public final class ServerListActivity extends BaseActivity implements ImportFlow
             line.addView(spinner, new LinearLayout.LayoutParams(Ui.dp(18), Ui.dp(18)));
         } else if (ms >= 0 || ms == -1) {
             // the number carries its unit, which the language table turns into "мс" or "毫秒"
-            String shown = ms >= 0 ? Tr.t(ms + " ms").replace(" ", "") : "×";
-            TextView ping = Ui.text(this, shown, 14, pingColor(ms), false);
+            String shown = ms >= 0 ? Tr.f("%d ms", ms) : "×";
+            TextView ping = Ui.text(this, shown, 13, pingColor(ms), true);
+            ping.setSingleLine(true);
             ping.setPadding(Ui.dp(8), 0, Ui.dp(6), 0);
             line.addView(ping);
         }
