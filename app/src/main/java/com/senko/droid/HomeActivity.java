@@ -152,7 +152,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(Ui.dp(12), Ui.dp(10), Ui.dp(12), Ui.dp(10));
+        card.setPadding(Ui.dp(14), Ui.dp(12), Ui.dp(14), Ui.dp(12));
         Ui.background(card, Ui.pressablePlate(Theme.current().homeRadius(), 0));
         iconHolder = new FrameLayout(this);
         card.addView(iconHolder, new LinearLayout.LayoutParams(Ui.dp(44), Ui.dp(44)));
@@ -162,7 +162,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
         cardTitle = Ui.text(this, "", 17, Theme.ink(), true);
         cardTitle.setSingleLine(true);
         cardTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        cardSubtitle = Ui.text(this, "", 13, Theme.muted(), false);
+        cardSubtitle = Ui.text(this, "", 14, Theme.muted(), false);
         cardSubtitle.setSingleLine(true);
         cardSubtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
         texts.addView(cardTitle);
@@ -170,7 +170,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
         card.addView(texts, Ui.weighted(1));
         View chevron = new View(this);
         Ui.background(chevron, Icons.shape(this, Icons.Shape.CHEVRON, Theme.muted()));
-        card.addView(chevron, new LinearLayout.LayoutParams(Ui.dp(20), Ui.dp(20)));
+        card.addView(chevron, new LinearLayout.LayoutParams(Ui.dp(14), Ui.dp(20)));
         card.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -308,7 +308,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
         image.setImageDrawable(icon);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         if (!flag) {
-            Ui.background(iconHolder, Ui.solid(Ui.alpha(Theme.color(Theme.ACCENT), 0.18f), Theme.current().flags.contains("holo") ? Theme.current().radius : 22));
+            Ui.background(iconHolder, Ui.solid(Ui.alpha(Theme.color(Theme.ACCENT), 0.14f), 22));
             iconHolder.addView(image, new FrameLayout.LayoutParams(Ui.dp(22), Ui.dp(22), Gravity.CENTER));
         } else {
             Ui.background(iconHolder, null);
