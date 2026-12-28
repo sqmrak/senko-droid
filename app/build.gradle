@@ -15,8 +15,8 @@ android {
         minSdk 9
         // 30 keeps the foreground service rules of android 14 out of the picture
         targetSdk 30
-        versionCode 2
-        versionName '1.1.0-canary'
+        versionCode 3
+        versionName '1.2.0-canary'
         ndk {
             abiFilters.addAll(senkoAbis)
         }
