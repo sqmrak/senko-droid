@@ -458,7 +458,7 @@ final class Senko {
             for (Model.Server server : next.servers)
                 if (identity.equals(server.identity)) remembered = server;
         if (remembered != null) picked = remembered.index;
-        else if (next.server(picked) == null) picked = selected != null ? selected.index : -1;
+        else picked = selected != null ? selected.index : -1;
         notifyChange(CATALOG);
     }
 
