@@ -51,6 +51,11 @@ final class Theme {
         int[] light = new int[SLOTS];
         int[] dark = new int[SLOTS];
 
+        float homeRadius() {
+            if (flags.contains("holo") || flags.contains("material5")) return radius;
+            return Math.max(14f, radius);
+        }
+
         boolean flat() {
             return flags.contains("flat");
         }

@@ -59,7 +59,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
     private View plateButton(Drawable icon, View.OnClickListener click) {
         FrameLayout holder = new FrameLayout(this);
         Ui.background(holder, Theme.current().flags.contains("expressive")
-                ? Shapes.pressableCookie() : Ui.pressablePlate(Theme.current().radius, 0));
+                ? Shapes.pressableCookie() : Ui.pressablePlate(Theme.current().homeRadius(), 0));
         ImageView image = new ImageView(this);
         image.setImageDrawable(icon);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -153,7 +153,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setPadding(Ui.dp(12), Ui.dp(10), Ui.dp(12), Ui.dp(10));
-        Ui.background(card, Ui.pressablePlate(Theme.current().radius, 0));
+        Ui.background(card, Ui.pressablePlate(Theme.current().homeRadius(), 0));
         iconHolder = new FrameLayout(this);
         card.addView(iconHolder, new LinearLayout.LayoutParams(Ui.dp(44), Ui.dp(44)));
         LinearLayout texts = new LinearLayout(this);
@@ -308,7 +308,7 @@ public final class HomeActivity extends Activity implements Senko.Listener, Them
         image.setImageDrawable(icon);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         if (!flag) {
-            Ui.background(iconHolder, Ui.solid(Ui.alpha(Theme.color(Theme.ACCENT), 0.18f), 22));
+            Ui.background(iconHolder, Ui.solid(Ui.alpha(Theme.color(Theme.ACCENT), 0.18f), Theme.current().flags.contains("holo") ? Theme.current().radius : 22));
             iconHolder.addView(image, new FrameLayout.LayoutParams(Ui.dp(22), Ui.dp(22), Gravity.CENTER));
         } else {
             Ui.background(iconHolder, null);

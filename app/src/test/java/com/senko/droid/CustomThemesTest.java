@@ -10,6 +10,21 @@ import org.json.JSONObject;
 import org.junit.Test;
 
 public class CustomThemesTest {
+    @Test
+    public void homeCardsKeepTheSquareAndroidThemes() {
+        Theme.Def theme = new Theme.Def();
+        theme.radius = 10;
+        assertEquals(14f, theme.homeRadius(), 0f);
+        theme.radius = 28;
+        assertEquals(28f, theme.homeRadius(), 0f);
+        theme.radius = 2;
+        theme.flags.add("holo");
+        assertEquals(2f, theme.homeRadius(), 0f);
+        theme.flags.clear();
+        theme.flags.add("material5");
+        assertEquals(2f, theme.homeRadius(), 0f);
+    }
+
     private static String palette(String color) {
         StringBuilder out = new StringBuilder("{");
         for (int i = 0; i < CustomThemes.KEYS.length; ++i) {
