@@ -159,6 +159,7 @@ int main(void) {
     check_fp_suites("chrome offers only suites we can finish", TLS_FP_CHROME);
     check_fp_suites("edge offers only suites we can finish", TLS_FP_EDGE);
     check_fp_suites("firefox offers only suites we can finish", TLS_FP_FIREFOX);
+    check_fp_suites("firefox 120 offers supported suites", TLS_FP_FIREFOX_120);
     check_fp_suites("qq offers only suites we can finish", TLS_FP_QQ);
     check_fp_suites("randomized offers only suites we can finish", TLS_FP_RANDOMIZED);
 
