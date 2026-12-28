@@ -14,6 +14,22 @@ import java.util.List;
 import java.util.Map;
 
 public final class ServerListTest {
+    @Test
+    public void aProbeBelongsToTheServerThatOccupiedTheSlot() {
+        Model.Catalog catalog = new Model.Catalog();
+        Model.Server before = new Model.Server();
+        Model.Server after = new Model.Server();
+        before.index = after.index = 3;
+        assertFalse(catalog.sameServer(before));
+        catalog.servers.add(after);
+        assertTrue(catalog.sameServer(after));
+        assertFalse(catalog.sameServer(before));
+        before.identity = after.identity = "original";
+        assertTrue(catalog.sameServer(before));
+        after.identity = "replacement";
+        assertFalse(catalog.sameServer(before));
+    }
+
     private static final String DE = "🇩🇪";
 
     private static Model.Server server(int index, int group, String proto, String remark, String host) {

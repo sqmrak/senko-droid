@@ -597,6 +597,7 @@ final class Senko {
         }
         begin();
         final int generation = autoGeneration.incrementAndGet();
+        final Model.Catalog probed = catalog;
         final int[] best = { -1, Integer.MAX_VALUE };
         final int[] pending = { candidates.size() };
         final boolean[] armed = { false };
@@ -608,7 +609,7 @@ final class Senko {
                 if (settled) return;
                 settled = true;
                 if (generation != autoGeneration.get()) return;
-                if (best[0] < 0) {
+                if (best[0] < 0 || !catalog.sameServer(probed.server(best[0]))) {
                     setError("Could not connect to the server. Check the address, network, and server availability.");
                     serverState = "idle";
                     notifyChange(STATE);
@@ -639,7 +640,8 @@ final class Senko {
                                 if (pending[0] == 0) end();
                                 return;
                             }
-                            if (ms != null && ms >= 0) {
+                            boolean current = catalog.sameServer(probed.server(index));
+                            if (current && ms != null && ms >= 0) {
                                 setPing(index, ms);
                                 if (ms < best[1]) {
                                     best[0] = index;
@@ -651,7 +653,7 @@ final class Senko {
                                     armed[0] = true;
                                     main.postDelayed(settle, AUTO_SETTLE_MS);
                                 }
-                            } else {
+                            } else if (current) {
                                 setPing(index, -1);
                             }
                             if (pending[0] > 0) return;
@@ -864,7 +866,6 @@ final class Senko {
     private void setPing(int index, int ms) {
         Model.Server server = catalog.server(index);
         if (server != null) pings.put(pingKey(server), ms);
-        pinging.remove(index);
         persistPings();
         notifyChange(PING);
     }
@@ -886,7 +887,9 @@ final class Senko {
             if (done != null) done.done(null, null);
             return;
         }
+        final Model.Catalog probed = catalog;
         final int generation = pingGeneration.incrementAndGet();
+        pinging.clear();
         final int[] remaining = { indexes.size() };
         begin();
         for (int index : indexes) pinging.add(index);
@@ -900,8 +903,11 @@ final class Senko {
             }, new Done<Integer>() {
                 @Override
                 public void done(Integer ms, IOException error) {
-                    if (generation == pingGeneration.get()) setPing(index, ms == null ? -1 : ms);
-                    else pinging.remove(index);
+                    if (generation == pingGeneration.get()) {
+                        pinging.remove(index);
+                        if (catalog.sameServer(probed.server(index))) setPing(index, ms == null ? -1 : ms);
+                        else notifyChange(PING);
+                    }
                     if (--remaining[0] > 0) return;
                     end();
                     notifyChange(PING);

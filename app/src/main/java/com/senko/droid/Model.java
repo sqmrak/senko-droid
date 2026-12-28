@@ -57,6 +57,13 @@ final class Model {
             return null;
         }
 
+        boolean sameServer(Server before) {
+            if (before == null) return false;
+            Server now = server(before.index);
+            return now == before || (now != null && !before.identity.isEmpty()
+                    && before.identity.equals(now.identity));
+        }
+
         Server server(int index) {
             for (Server server : servers) if (server.index == index) return server;
             return null;
